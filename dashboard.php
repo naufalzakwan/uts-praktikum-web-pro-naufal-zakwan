@@ -2,7 +2,7 @@
 require 'functions.php';
 requireLogin();
 
-// Ambil jumlah produk user
+
 $user_id = $_SESSION['user_id'];
 $count_query = "SELECT COUNT(*) as total FROM products WHERE user_id = $user_id";
 $count_result = mysqli_query($conn, $count_query);
@@ -21,7 +21,6 @@ $total_products = mysqli_fetch_assoc($count_result)['total'];
     <table width="100%" border="0">
         <tr>
             <td width="200" valign="top">
-                <!-- Sidebar -->
                 <div class="sidebar">
                     <h3>Admin Gudang</h3>
                     <hr>
@@ -34,12 +33,10 @@ $total_products = mysqli_fetch_assoc($count_result)['total'];
                 </div>
             </td>
             <td valign="top">
-                <!-- Main Content -->
                 <h2>Dashboard</h2>
                 <p>Selamat datang, <strong><?php echo $_SESSION['nama_lengkap']; ?></strong></p>
                 <hr>
                 
-                <!-- Statistik -->
                 <h3>Statistik</h3>
                 <table border="1" cellpadding="10" width="100%">
                     <tr>
@@ -59,14 +56,12 @@ $total_products = mysqli_fetch_assoc($count_result)['total'];
                 </table>
                 <br>
                 
-                <!-- Menu Cepat -->
                 <h3>Menu Cepat</h3>
                 <a href="product-create.php" class="btn btn-primary">Tambah Produk</a>
                 <a href="products.php" class="btn">Lihat Produk</a>
                 <a href="profile.php" class="btn">Edit Profil</a>
                 <br><br>
                 
-                <!-- Produk Terbaru -->
                 <h3>Produk Terbaru</h3>
                 <?php
                 $recent_query = "SELECT * FROM products WHERE user_id = $user_id ORDER BY created_at DESC LIMIT 5";

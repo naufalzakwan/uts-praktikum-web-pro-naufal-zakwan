@@ -4,7 +4,7 @@ requireLogin();
 
 $user_id = $_SESSION['user_id'];
 
-// Validasi ID produk
+
 if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
     header('Location: products.php');
     exit;
@@ -12,7 +12,7 @@ if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
 
 $product_id = (int)$_GET['id'];
 
-// Cek apakah produk milik user ini
+
 $check_query = "SELECT id, nama_produk FROM products WHERE id = $product_id AND user_id = $user_id";
 $check_result = mysqli_query($conn, $check_query);
 
@@ -23,7 +23,7 @@ if (mysqli_num_rows($check_result) == 0) {
 
 $product = mysqli_fetch_assoc($check_result);
 
-// Proses hapus produk
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $delete_query = "DELETE FROM products WHERE id = $product_id AND user_id = $user_id";
     
@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </head>
 <body>
     <div class="dashboard-container">
-        <!-- Sidebar -->
+    
         <div class="sidebar">
             <div class="sidebar-header">
                 <h3>Admin Gudang</h3>
@@ -70,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             </nav>
         </div>
 
-        <!-- Main Content -->
+     
         <div class="main-content">
             <div class="topbar">
                 <h2>Hapus Produk</h2>

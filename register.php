@@ -1,7 +1,6 @@
 <?php
 require 'functions.php';
 
-// Jika sudah login, redirect ke dashboard
 if (isLoggedIn() && isActive()) {
     header('Location: dashboard.php');
     exit;
@@ -10,14 +9,12 @@ if (isLoggedIn() && isActive()) {
 $error = '';
 $success = '';
 
-// Proses form registrasi
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $email = sanitize($_POST['email']);
     $password = $_POST['password'];
     $confirm_password = $_POST['confirm_password'];
     $nama_lengkap = sanitize($_POST['nama_lengkap']);
     
-    // Validasi input
     if (empty($email) || empty($password) || empty($confirm_password) || empty($nama_lengkap)) {
         $error = 'Semua field harus diisi!';
     } elseif (!validateEmail($email)) {
@@ -27,23 +24,19 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     } elseif ($password !== $confirm_password) {
         $error = 'Password dan Konfirmasi Password tidak sama!';
     } else {
-        // Cek apakah email sudah terdaftar
         $check_query = "SELECT id FROM users WHERE email = '$email'";
         $check_result = mysqli_query($conn, $check_query);
         
         if (mysqli_num_rows($check_result) > 0) {
             $error = 'Email sudah terdaftar! Silakan gunakan email lain.';
         } else {
-            // Generate activation token
             $activation_token = generateToken();
             $hashed_password = hashPassword($password);
             
-            // Insert user ke database
             $insert_query = "INSERT INTO users (email, password, nama_lengkap, status, activation_token) 
                             VALUES ('$email', '$hashed_password', '$nama_lengkap', 'PENDING', '$activation_token')";
             
             if (mysqli_query($conn, $insert_query)) {
-                // Kirim email aktivasi
                 $activation_link = BASE_URL . "activate.php?token=" . $activation_token;
                 
                 $email_subject = "Aktivasi Akun - User Management System";

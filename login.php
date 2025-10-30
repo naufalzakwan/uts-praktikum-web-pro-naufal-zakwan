@@ -1,7 +1,7 @@
 <?php 
 require 'functions.php';
 
-// Jika sudah login, redirect ke dashboard
+
 if (isLoggedIn() && isActive()) {
     header('Location: dashboard.php');
     exit;
@@ -9,7 +9,6 @@ if (isLoggedIn() && isActive()) {
 
 $error = '';
 
-// Proses login
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $email = sanitize($_POST['email']);
     $password = $_POST['password'];
@@ -17,22 +16,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (empty($email) || empty($password)) {
         $error = 'Email dan password harus diisi!';
     } else {
-        // Cari user berdasarkan email
+       
         $query = "SELECT * FROM users WHERE email = '$email'";
         $result = mysqli_query($conn, $query);
         
         if (mysqli_num_rows($result) > 0) {
             $user = mysqli_fetch_assoc($result);
             
-            // Verifikasi password
+           
             if (verifyPassword($password, $user['password'])) {
-                // Cek status akun
+               
                 if ($user['status'] == 'PENDING') {
                     $error = 'Akun Anda belum diaktivasi. Silakan cek email untuk aktivasi.';
                 } elseif ($user['status'] == 'NONAKTIF') {
                     $error = 'Akun Anda telah dinonaktifkan. Hubungi administrator.';
                 } else {
-                    // Login berhasil
                     $_SESSION['user_id'] = $user['id'];
                     $_SESSION['email'] = $user['email'];
                     $_SESSION['nama_lengkap'] = $user['nama_lengkap'];

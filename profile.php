@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </head>
 <body>
     <div class="dashboard-container">
-        <!-- Sidebar -->
+       
         <div class="sidebar">
             <div class="sidebar-header">
                 <h3>Admin Gudang</h3>
@@ -78,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             </nav>
         </div>
 
-        <!-- Main Content -->
+    
         <div class="main-content">
             <div class="topbar">
                 <h2>Profil Saya</h2>

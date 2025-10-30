@@ -4,7 +4,7 @@ require 'functions.php';
 $error = '';
 $success = '';
 
-// Proses forgot password
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $email = sanitize($_POST['email']);
     
@@ -13,25 +13,25 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     } elseif (!validateEmail($email)) {
         $error = 'Format email tidak valid!';
     } else {
-        // Cari user berdasarkan email
+       
         $query = "SELECT id, email, nama_lengkap FROM users WHERE email = '$email' AND status = 'AKTIF'";
         $result = mysqli_query($conn, $query);
         
         if (mysqli_num_rows($result) > 0) {
             $user = mysqli_fetch_assoc($result);
             
-            // Generate reset token
+          
             $reset_token = generateToken();
             $reset_expiry = date('Y-m-d H:i:s', strtotime('+1 hour')); // Token berlaku 1 jam
             
-            // Update database dengan reset token
+         
             $update_query = "UPDATE users 
                             SET reset_token = '$reset_token', 
                                 reset_token_expiry = '$reset_expiry' 
                             WHERE id = " . $user['id'];
             
             if (mysqli_query($conn, $update_query)) {
-                // Kirim email reset password
+              
                 $reset_link = BASE_URL . "reset-password.php?token=" . $reset_token;
                 
                 $email_subject = "Reset Password - User Management System";
@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 
                 if (sendEmail($user['email'], $email_subject, $email_body)) {
                     $success = 'Link reset password telah dikirim ke email Anda. Silakan cek inbox/spam.';
-                    $email = ''; // Reset input
+                    $email = ''; 
                 } else {
                     $error = 'Gagal mengirim email. Silakan coba lagi.';
                 }
@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $error = 'Terjadi kesalahan. Silakan coba lagi.';
             }
         } else {
-            // Untuk keamanan, tampilkan pesan yang sama meskipun email tidak ditemukan
+            
             $success = 'Jika email terdaftar, link reset password akan dikirim ke email Anda.';
             $email = '';
         }

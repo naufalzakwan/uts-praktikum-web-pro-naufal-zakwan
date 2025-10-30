@@ -5,7 +5,7 @@ requireLogin();
 $error = '';
 $user_id = $_SESSION['user_id'];
 
-// Proses tambah produk
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $kode_produk = sanitize($_POST['kode_produk']);
     $nama_produk = sanitize($_POST['nama_produk']);
@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     } elseif (!is_numeric($stok) || $stok < 0) {
         $error = 'Stok harus berupa angka positif!';
     } else {
-        // Cek apakah kode produk sudah ada
+       
         $check_query = "SELECT id FROM products WHERE kode_produk = '$kode_produk'";
         $check_result = mysqli_query($conn, $check_query);
         
@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </head>
 <body>
     <div class="dashboard-container">
-        <!-- Sidebar -->
+       
         <div class="sidebar">
             <div class="sidebar-header">
                 <h3>Admin Gudang</h3>
@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             </nav>
         </div>
 
-        <!-- Main Content -->
+      
         <div class="main-content">
             <div class="topbar">
                 <h2>Tambah Produk Baru</h2>

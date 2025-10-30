@@ -4,11 +4,11 @@ require 'functions.php';
 $message = '';
 $status = 'error';
 
-// Cek apakah ada token di URL
+
 if (isset($_GET['token'])) {
     $token = sanitize($_GET['token']);
     
-    // Cari user dengan token ini
+
     $query = "SELECT id, email, nama_lengkap, status FROM users 
               WHERE activation_token = '$token' 
               AND status = 'PENDING'";
@@ -17,7 +17,7 @@ if (isset($_GET['token'])) {
     if (mysqli_num_rows($result) > 0) {
         $user = mysqli_fetch_assoc($result);
         
-        // Update status menjadi AKTIF dan hapus token
+      
         $update_query = "UPDATE users 
                         SET status = 'AKTIF', activation_token = NULL 
                         WHERE id = " . $user['id'];
@@ -26,7 +26,7 @@ if (isset($_GET['token'])) {
             $status = 'success';
             $message = 'Selamat! Akun Anda berhasil diaktifkan. Silakan login untuk melanjutkan.';
             
-            // Kirim email konfirmasi aktivasi
+           
             $email_subject = "Akun Berhasil Diaktifkan";
             $email_body = "
                 <html>

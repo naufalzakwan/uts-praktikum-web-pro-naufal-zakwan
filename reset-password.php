@@ -6,11 +6,11 @@ $success = '';
 $valid_token = false;
 $user_data = null;
 
-// Validasi token dari URL
+
 if (isset($_GET['token'])) {
     $token = sanitize($_GET['token']);
     
-    // Cari user dengan token yang valid dan belum expired
+  
     $query = "SELECT id, email, nama_lengkap FROM users 
               WHERE reset_token = '$token' 
               AND reset_token_expiry > NOW() 
@@ -27,7 +27,6 @@ if (isset($_GET['token'])) {
     $error = 'Token tidak ditemukan.';
 }
 
-// Proses reset password
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && $valid_token) {
     $password = $_POST['password'];
     $confirm_password = $_POST['confirm_password'];
@@ -41,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && $valid_token) {
     } else {
         $hashed_password = hashPassword($password);
         
-        // Update password dan hapus reset token
+       
         $update_query = "UPDATE users 
                         SET password = '$hashed_password', 
                             reset_token = NULL, 
@@ -50,9 +49,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && $valid_token) {
         
         if (mysqli_query($conn, $update_query)) {
             $success = 'Password berhasil direset! Silakan login dengan password baru Anda.';
-            $valid_token = false; // Prevent form from showing again
+            $valid_token = false; 
             
-            // Kirim email konfirmasi
+        
             $email_subject = "Password Berhasil Direset";
             $email_body = "
                 <html>

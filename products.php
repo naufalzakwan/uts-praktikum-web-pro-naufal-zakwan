@@ -4,7 +4,7 @@ requireLogin();
 
 $user_id = $_SESSION['user_id'];
 
-// Ambil semua produk user
+
 $query = "SELECT * FROM products WHERE user_id = $user_id ORDER BY created_at DESC";
 $result = mysqli_query($conn, $query);
 ?>
@@ -19,7 +19,7 @@ $result = mysqli_query($conn, $query);
 </head>
 <body>
     <div class="dashboard-container">
-        <!-- Sidebar -->
+   
         <div class="sidebar">
             <div class="sidebar-header">
                 <h3>Admin Gudang</h3>
@@ -43,7 +43,7 @@ $result = mysqli_query($conn, $query);
             </nav>
         </div>
 
-        <!-- Main Content -->
+      
         <div class="main-content">
             <div class="topbar">
                 <h2>Kelola Produk</h2>
