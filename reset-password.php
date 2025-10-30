@@ -84,48 +84,43 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && $valid_token) {
 </head>
 <body>
     <div class="container">
-        <div class="form-container">
-            <h2>Reset Password</h2>
+        <h2>Reset Password</h2>
+        
+        <?php if ($error): ?>
+            <div class="alert alert-error"><?php echo $error; ?></div>
+        <?php endif; ?>
+        
+        <?php if ($success): ?>
+            <div class="alert alert-success"><?php echo $success; ?></div>
+            <a href="login.php" class="btn btn-primary">Login Sekarang</a>
+        <?php endif; ?>
+        
+        <?php if ($valid_token && !$success): ?>
+            <p>Halo, <strong><?php echo $user_data['nama_lengkap']; ?></strong>. Masukkan password baru Anda.</p>
             
-            <?php if ($error): ?>
-                <div class="alert alert-error"><?php echo $error; ?></div>
-            <?php endif; ?>
-            
-            <?php if ($success): ?>
-                <div class="alert alert-success"><?php echo $success; ?></div>
-                <a href="login.php" class="btn btn-primary">Login Sekarang</a>
-            <?php endif; ?>
-            
-            <?php if ($valid_token && !$success): ?>
-                <p class="text-center" style="margin-bottom: 20px; color: #666;">
-                    Halo, <strong><?php echo $user_data['nama_lengkap']; ?></strong>. <br>
-                    Masukkan password baru Anda.
-                </p>
-                
-                <form method="POST" action="">
-                    <div class="form-group">
-                        <label for="password">Password Baru</label>
-                        <input type="password" id="password" name="password" required>
-                        <small>Minimal 6 karakter</small>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="confirm_password">Konfirmasi Password Baru</label>
-                        <input type="password" id="confirm_password" name="confirm_password" required>
-                    </div>
-                    
-                    <button type="submit" class="btn btn-primary">Reset Password</button>
-                </form>
-            <?php endif; ?>
-            
-            <?php if (!$valid_token && !$success): ?>
-                <a href="forgot-password.php" class="btn btn-secondary">Request Link Baru</a>
-            <?php endif; ?>
-            
-            <p class="text-center mt-20">
-                <a href="login.php">← Kembali ke Login</a>
-            </p>
-        </div>
+            <form method="POST">
+                <table>
+                    <tr>
+                        <td><label>Password Baru:</label></td>
+                        <td><input type="password" name="password" required> <small>(Min 6 karakter)</small></td>
+                    </tr>
+                    <tr>
+                        <td><label>Konfirmasi Password:</label></td>
+                        <td><input type="password" name="confirm_password" required></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td><button type="submit" class="btn btn-primary">Reset Password</button></td>
+                    </tr>
+                </table>
+            </form>
+        <?php endif; ?>
+        
+        <?php if (!$valid_token && !$success): ?>
+            <a href="forgot-password.php" class="btn">Request Link Baru</a>
+        <?php endif; ?>
+        
+        <p><a href="login.php">← Kembali ke Login</a></p>
     </div>
 </body>
 </html>

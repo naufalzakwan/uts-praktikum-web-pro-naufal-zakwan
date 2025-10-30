@@ -26,19 +26,19 @@ $result = mysqli_query($conn, $query);
             </div>
             <nav class="sidebar-menu">
                 <a href="dashboard.php">
-                    <span>📊</span> Dashboard
+                    Dashboard
                 </a>
                 <a href="products.php" class="active">
-                    <span>📦</span> Kelola Produk
+                    Kelola Produk
                 </a>
                 <a href="profile.php">
-                    <span>👤</span> Profil Saya
+                    Profil Saya
                 </a>
                 <a href="change-password.php">
-                    <span>🔒</span> Ubah Password
+                    Ubah Password
                 </a>
                 <a href="logout.php" class="logout">
-                    <span>🚪</span> Logout
+                    Logout
                 </a>
             </nav>
         </div>
@@ -103,7 +103,7 @@ $result = mysqli_query($conn, $query);
                         </table>
                     <?php else: ?>
                         <div class="empty-state">
-                            <p>📦 Belum ada produk.</p>
+                            <p>Belum ada produk.</p>
                             <a href="product-create.php" class="btn btn-primary">Tambah Produk Pertama</a>
                         </div>
                     <?php endif; ?>

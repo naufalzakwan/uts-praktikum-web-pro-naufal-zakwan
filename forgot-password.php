@@ -81,35 +81,32 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </head>
 <body>
     <div class="container">
-        <div class="form-container">
-            <h2>Lupa Password</h2>
-            
-            <?php if ($error): ?>
-                <div class="alert alert-error"><?php echo $error; ?></div>
-            <?php endif; ?>
-            
-            <?php if ($success): ?>
-                <div class="alert alert-success"><?php echo $success; ?></div>
-            <?php endif; ?>
-            
-            <p class="text-center" style="margin-bottom: 20px; color: #666;">
-                Masukkan email Anda dan kami akan mengirimkan link untuk reset password.
-            </p>
-            
-            <form method="POST" action="">
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" 
-                           value="<?php echo isset($email) ? $email : ''; ?>" required autofocus>
-                </div>
-                
-                <button type="submit" class="btn btn-primary">Kirim Link Reset</button>
-            </form>
-            
-            <p class="text-center mt-20">
-                <a href="login.php">← Kembali ke Login</a>
-            </p>
-        </div>
+        <h2>Lupa Password</h2>
+        
+        <?php if ($error): ?>
+            <div class="alert alert-error"><?php echo $error; ?></div>
+        <?php endif; ?>
+        
+        <?php if ($success): ?>
+            <div class="alert alert-success"><?php echo $success; ?></div>
+        <?php endif; ?>
+        
+        <p>Masukkan email Anda dan kami akan mengirimkan link untuk reset password.</p>
+        
+        <form method="POST">
+            <table>
+                <tr>
+                    <td><label>Email:</label></td>
+                    <td><input type="email" name="email" value="<?php echo isset($email) ? $email : ''; ?>" required></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><button type="submit" class="btn btn-primary">Kirim Link Reset</button></td>
+                </tr>
+            </table>
+        </form>
+        
+        <p><a href="login.php">← Kembali ke Login</a></p>
     </div>
 </body>
 </html>

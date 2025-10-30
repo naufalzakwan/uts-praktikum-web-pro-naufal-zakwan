@@ -61,44 +61,39 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </head>
 <body>
     <div class="container">
-        <div class="form-container">
-            <h2>Login Admin Gudang</h2>
-            
-            <?php if ($error): ?>
-                <div class="alert alert-error"><?php echo $error; ?></div>
-            <?php endif; ?>
-            
-            <?php if (isset($_GET['activated'])): ?>
-                <div class="alert alert-success">Akun berhasil diaktifkan! Silakan login.</div>
-            <?php endif; ?>
-            
-            <?php if (isset($_GET['reset'])): ?>
-                <div class="alert alert-success">Password berhasil direset! Silakan login dengan password baru.</div>
-            <?php endif; ?>
-            
-            <form method="POST" action="">
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" 
-                           value="<?php echo isset($email) ? $email : ''; ?>" required autofocus>
-                </div>
-                
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" required>
-                </div>
-                
-                <button type="submit" class="btn btn-primary">Login</button>
-            </form>
-            
-            <p class="text-center mt-20">
-                <a href="forgot-password.php">Lupa Password?</a>
-            </p>
-            
-            <p class="text-center mt-20">
-                Belum punya akun? <a href="register.php">Daftar di sini</a>
-            </p>
-        </div>
+        <h2>Login Admin Gudang</h2>
+        
+        <?php if ($error): ?>
+            <div class="alert alert-error"><?php echo $error; ?></div>
+        <?php endif; ?>
+        
+        <?php if (isset($_GET['activated'])): ?>
+            <div class="alert alert-success">Akun berhasil diaktifkan! Silakan login.</div>
+        <?php endif; ?>
+        
+        <?php if (isset($_GET['reset'])): ?>
+            <div class="alert alert-success">Password berhasil direset! Silakan login dengan password baru.</div>
+        <?php endif; ?>
+        
+        <form method="POST">
+            <table>
+                <tr>
+                    <td><label>Email:</label></td>
+                    <td><input type="email" name="email" value="<?php echo isset($email) ? $email : ''; ?>" required></td>
+                </tr>
+                <tr>
+                    <td><label>Password:</label></td>
+                    <td><input type="password" name="password" required></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><button type="submit" class="btn btn-primary">Login</button></td>
+                </tr>
+            </table>
+        </form>
+        
+        <p><a href="forgot-password.php">Lupa Password?</a></p>
+        <p>Belum punya akun? <a href="register.php">Daftar di sini</a></p>
     </div>
 </body>
 </html>

@@ -62,19 +62,17 @@ if (isset($_GET['token'])) {
 </head>
 <body>
     <div class="container">
-        <div class="form-container">
-            <h2>Aktivasi Akun</h2>
-            
-            <div class="alert alert-<?php echo $status; ?>">
-                <?php echo $message; ?>
-            </div>
-            
-            <?php if ($status == 'success'): ?>
-                <a href="login.php" class="btn btn-primary">Login Sekarang</a>
-            <?php else: ?>
-                <a href="register.php" class="btn btn-secondary">Kembali ke Registrasi</a>
-            <?php endif; ?>
+        <h2>Aktivasi Akun</h2>
+        
+        <div class="alert alert-<?php echo $status; ?>">
+            <?php echo $message; ?>
         </div>
+        
+        <?php if ($status == 'success'): ?>
+            <a href="login.php" class="btn btn-primary">Login Sekarang</a>
+        <?php else: ?>
+            <a href="register.php" class="btn">Kembali ke Registrasi</a>
+        <?php endif; ?>
     </div>
 </body>
 </html>

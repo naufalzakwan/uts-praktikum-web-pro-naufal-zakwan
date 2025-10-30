@@ -90,48 +90,42 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </head>
 <body>
     <div class="container">
-        <div class="form-container">
-            <h2>Registrasi Admin Gudang</h2>
-            
-            <?php if ($error): ?>
-                <div class="alert alert-error"><?php echo $error; ?></div>
-            <?php endif; ?>
-            
-            <?php if ($success): ?>
-                <div class="alert alert-success"><?php echo $success; ?></div>
-            <?php endif; ?>
-            
-            <form method="POST" action="">
-                <div class="form-group">
-                    <label for="nama_lengkap">Nama Lengkap</label>
-                    <input type="text" id="nama_lengkap" name="nama_lengkap" 
-                           value="<?php echo isset($nama_lengkap) ? $nama_lengkap : ''; ?>" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="email">Email (Username)</label>
-                    <input type="email" id="email" name="email" 
-                           value="<?php echo isset($email) ? $email : ''; ?>" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" required>
-                    <small>Minimal 6 karakter</small>
-                </div>
-                
-                <div class="form-group">
-                    <label for="confirm_password">Konfirmasi Password</label>
-                    <input type="password" id="confirm_password" name="confirm_password" required>
-                </div>
-                
-                <button type="submit" class="btn btn-primary">Daftar</button>
-            </form>
-            
-            <p class="text-center mt-20">
-                Sudah punya akun? <a href="login.php">Login di sini</a>
-            </p>
-        </div>
+        <h2>Registrasi Admin Gudang</h2>
+        
+        <?php if ($error): ?>
+            <div class="alert alert-error"><?php echo $error; ?></div>
+        <?php endif; ?>
+        
+        <?php if ($success): ?>
+            <div class="alert alert-success"><?php echo $success; ?></div>
+        <?php endif; ?>
+        
+        <form method="POST">
+            <table>
+                <tr>
+                    <td><label>Nama Lengkap:</label></td>
+                    <td><input type="text" name="nama_lengkap" value="<?php echo isset($nama_lengkap) ? $nama_lengkap : ''; ?>" required></td>
+                </tr>
+                <tr>
+                    <td><label>Email (Username):</label></td>
+                    <td><input type="email" name="email" value="<?php echo isset($email) ? $email : ''; ?>" required></td>
+                </tr>
+                <tr>
+                    <td><label>Password:</label></td>
+                    <td><input type="password" name="password" required> <small>(Min 6 karakter)</small></td>
+                </tr>
+                <tr>
+                    <td><label>Konfirmasi Password:</label></td>
+                    <td><input type="password" name="confirm_password" required></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><button type="submit" class="btn btn-primary">Daftar</button></td>
+                </tr>
+            </table>
+        </form>
+        
+        <p>Sudah punya akun? <a href="login.php">Login di sini</a></p>
     </div>
 </body>
 </html>
